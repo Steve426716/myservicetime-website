@@ -3018,3 +3018,7 @@ html[data-accent="purple"] :is(.topbar, .l-nav), html:not([data-accent]) :is(.to
 #welcomeModal .wl-top, #welcomeModal .sp-note { flex: none; }
 #welcomeModal .wl-top { margin-top: auto; }
 #welcomeModal #wlStart { flex: none; margin-top: 6px; margin-bottom: auto; }
+/* The old front page (#landing) was replaced by the website (get.html): never show it, not even for the moment
+   the app takes to start (it flashed for a split second after "Open MyServiceTime"). Same as the phone apps. */
+#landing { display: none !important; }
+body.locked { background: var(--bg, #0f0d24); }

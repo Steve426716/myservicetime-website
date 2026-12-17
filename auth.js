@@ -18,7 +18,7 @@
 
 const CFG = window.DAILYTIME_CONFIG || {};
 // Raise this (and the ?v= numbers in index.html) when you publish an update, so browsers fetch the new files.
-const APP_VERSION = "311";
+const APP_VERSION = "312";
 const PBKDF2_ROUNDS = 310000;
 const KEEP_KEY = "dailytime.keep";
 const dekKey = (uid) => `dailytime.dek.${uid}`;
@@ -276,6 +276,7 @@ function closeAuth() {
   // someone using the app on this device only, who looked at the cloud sign-in: back to their app
   if (localStorage.getItem(LOCAL_KEY) === "1" && !window.__appStarted) return startLocal();
   if (STORE_APP) return mode === "choose" ? undefined : showMode("choose"); // no home page in the store apps
+  if (!window.__appStarted) return showWebsite(); // nothing behind the window yet: back to the website (get.html)
   authEl("authScreen").hidden = true;
   if (location.hash === "#signin" || location.hash === "#signup") history.replaceState(null, "", location.pathname + location.search);
 }
