@@ -1,12 +1,17 @@
 name: Keep the Cloud awake
 on:
   schedule:
-    - cron: '17 9 * * *'   # every day
+    - cron: '17 9,21 * * *'   # twice a day
   workflow_dispatch: {}
 jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Visit the database once
+      - name: Write the last-seen time (real database activity)
+        run: |
+          curl -fsS -X POST "https://dnvyzgxofmzkpkaijivl.supabase.co/rest/v1/rpc/keepalive" -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRudnl6Z3hvZm16a3BrYWlqaXZsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyNTk3MDYsImV4cCI6MjEwOTgzNTcwNn0.C7MFEslL1F22PTIVUkobOZJOIiqFIds5Ybr-B-19vBc" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRudnl6Z3hvZm16a3BrYWlqaXZsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyNTk3MDYsImV4cCI6MjEwOTgzNTcwNn0.C7MFEslL1F22PTIVUkobOZJOIiqFIds5Ybr-B-19vBc" -H "Content-Type: application/json" -d "{}"
+      - name: Visit the database and sign-in service
+        if: always()
         run: |
           curl -fsS "https://dnvyzgxofmzkpkaijivl.supabase.co/rest/v1/vaults?select=user_id&limit=1" -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRudnl6Z3hvZm16a3BrYWlqaXZsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyNTk3MDYsImV4cCI6MjEwOTgzNTcwNn0.C7MFEslL1F22PTIVUkobOZJOIiqFIds5Ybr-B-19vBc" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRudnl6Z3hvZm16a3BrYWlqaXZsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyNTk3MDYsImV4cCI6MjEwOTgzNTcwNn0.C7MFEslL1F22PTIVUkobOZJOIiqFIds5Ybr-B-19vBc"
+          curl -fsS "https://dnvyzgxofmzkpkaijivl.supabase.co/auth/v1/health" -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRudnl6Z3hvZm16a3BrYWlqaXZsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyNTk3MDYsImV4cCI6MjEwOTgzNTcwNn0.C7MFEslL1F22PTIVUkobOZJOIiqFIds5Ybr-B-19vBc"
